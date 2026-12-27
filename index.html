@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritmo · Prototipo</title>
+<meta name="claude:search" content="Prototipo interactivo de Ritmo, un asistente que arma el plan semanal de un universitario que estudia y trabaja, con tiempo de estudio, descanso y sueño. Se ingresan clases y turnos y se obtiene un horario del día. Colores azul, naranja y amarillo. Parecido a un planificador de horarios o agenda inteligente.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F5F3EE;--card:#fff;--ink:#1F2A44;--mut:#5B6478;--navy:#1F3864;--or:#FF7A1A;--ye:#FFC93C;--line:#E3DED3;--clase:#DCE8FA;--trab:#E8E4F8;--estu:#FFF0C2;--desc:#FFE0C7;--viaje:#EDEDED;--comi:#D9F2EC;--dorm:#C9D3EA}
+:root{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0F172A;--card:#1B2540;--ink:#F1F3F9;--mut:#A9B3C9;--line:#2D3A5C;--clase:#25406B;--trab:#37306B;--estu:#5C4A12;--desc:#6B3A14;--viaje:#2F384F;--comi:#16514A;--dorm:#2A3A66}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F172A;--card:#1B2540;--ink:#F1F3F9;--mut:#A9B3C9;--line:#2D3A5C;--clase:#25406B;--trab:#37306B;--estu:#5C4A12;--desc:#6B3A14;--viaje:#2F384F;--comi:#16514A;--dorm:#2A3A66}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.45}
+header{background:#1F3864;color:#fff;padding:18px 20px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font:700 28px 'Space Grotesk',sans-serif;letter-spacing:.5px}
+.brand span{color:#FFC93C;font-size:14px}
+main{padding:20px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+h2{font:700 20px 'Space Grotesk',sans-serif;margin:0 0 4px}
+p.s{margin:0 0 12px;color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:6px 4px;text-align:left;font-size:14px}
+th{color:var(--mut);font-weight:600}
+td input{width:96px;padding:6px}
+button{font:600 15px Inter,sans-serif;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.go{background:#FF7A1A;color:#1F2A44}
+.alt{background:var(--navy);color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.tabs button{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 14px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.blk{display:flex;gap:12px;align-items:center;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.blk time{font-weight:700;min-width:118px;font-size:14px}
+.blk i{font-style:normal;font-size:12px;color:var(--mut);margin-left:auto}
+.clase{background:var(--clase)}.trab{background:var(--trab)}.estu{background:var(--estu)}.desc{background:var(--desc)}.viaje{background:var(--viaje)}.comi{background:var(--comi)}.dorm{background:var(--dorm)}.libre{background:transparent;border:1px dashed var(--line)}
+#msg{border-left:5px solid #FF7A1A;background:var(--bg);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px;display:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+@media (max-width:520px){.blk time{min-width:96px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand">
+<svg width="46" height="46" viewBox="0 0 48 48" role="img" aria-label="Logotipo de Ritmo"><circle cx="24" cy="24" r="22" fill="#FF7A1A"/><circle cx="24" cy="24" r="17" fill="#1F3864"/><path d="M24 13V24L31 28" stroke="#FFC93C" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="#FFFFFF"/></svg>
+<div><b>Ritmo</b><br><span>Tu semana en orden, tu descanso primero</span></div></div></header>
+<main class="wrap">
+<section class="card">
+<h2>1. Cuéntame tu semana</h2>
+<p class="s">Escribe tus horarios de clases y de trabajo. Ritmo arma un plan con estudio, descanso y sueño.</p>
+<div class="row">
+<label>Me levanto a las<input type="time" id="wake" value="06:30"></label>
+<label>Me duermo a las<input type="time" id="sleep" value="23:00"></label>
+<label>Estudio por día<select id="study"><option value="1">1 hora</option><option value="2" selected>2 horas</option><option value="3">3 horas</option><option value="4">4 horas</option></select></label>
+<label>Traslado total al día<select id="trip"><option value="0">Ninguno</option><option value="30">30 min</option><option value="60" selected>1 hora</option><option value="90">1 h 30 min</option></select></label>
+</div>
+<div class="tw"><table><thead><tr><th>Día</th><th>Clase desde</th><th>hasta</th><th>Trabajo desde</th><th>hasta</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="btns"><button class="go" id="build">Armar mi plan</button></div>
+</section>
+<section class="card">
+<h2>2. Tu plan de la semana</h2>
+<p class="s">Elige un día para ver su horario.</p>
+<div class="tabs" id="tabs"></div>
+<div id="msg"></div>
+<div class="chips" id="chips"></div>
+<div id="plan"></div>
+<div class="btns"><button class="alt" id="shift">Simular: me cambiaron el turno (+2 h)</button></div>
+</section>
+<p class="s">Prototipo de alta fidelidad · Portafolio Emprendedor, Parte 4. Los horarios se calculan en tu navegador y no se guardan.</p>
+</main>
+<script>
+const D=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const S={c:{},w:{}};
+D.slice(0,5).forEach(d=>{S.c[d]=['07:00','10:00'];S.w[d]=['15:00','19:00']});
+let cur='Lunes',last={};
+const $=id=>document.getElementById(id);
+const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+const f=n=>{n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+const hm=n=>{const h=Math.floor(n/60),r=n%60;return (h?h+' h':'')+(h&&r?' ':'')+(r?r+' min':'')||'0 min'};
+function table(){$('tb').innerHTML=D.slice(0,5).map(d=>`<tr><td>${d}</td><td><input type="time" data-d="${d}" data-k="c0" value="${S.c[d][0]}"></td><td><input type="time" data-d="${d}" data-k="c1" value="${S.c[d][1]}"></td><td><input type="time" data-d="${d}" data-k="w0" value="${S.w[d][0]}"></td><td><input type="time" data-d="${d}" data-k="w1" value="${S.w[d][1]}"></td></tr>`).join('')}
+function read(){document.querySelectorAll('#tb input').forEach(i=>{const d=i.dataset.d,k=i.dataset.k;(k[0]=='c'?S.c:S.w)[d][+k[1]]=i.value})}
+function build(d){
+ const wake=m($('wake').value),sl=m($('sleep').value),T=+$('trip').value,goal=+$('study').value*60;
+ const fx=[];const add=(a,b,l,t)=>{if(b>a)fx.push({s:a,e:b,l,t})};
+ if(S.c[d]){add(m(S.c[d][0]),m(S.c[d][1]),'Clase','clase');add(m(S.w[d][0]),m(S.w[d][1]),'Turno de trabajo','trab')}
+ fx.sort((a,b)=>a.s-b.s);
+ if(fx.length&&T){const a=fx[0].s,z=fx.at(-1).e;add(a-T/2,a,'Traslado','viaje');add(z,z+T/2,'Traslado','viaje')}
+ add(sl-45,sl,'Descanso sin pantallas','desc');
+ const free=(a,b)=>!fx.some(x=>a<x.e&&b>x.s);
+ for(let t=720;t<=870;t+=15){if(t>=wake&&free(t,t+45)){add(t,t+45,'Almuerzo y pausa','comi');break}}
+ fx.sort((a,b)=>a.s-b.s);
+ let gaps=[],p=wake;fx.forEach(x=>{if(x.s>p)gaps.push([p,x.s]);p=Math.max(p,x.e)});
+ if(p<sl-45)gaps.push([p,sl-45]);
+ let left=S.c[d]?goal:Math.min(goal,60),out=[...fx];
+ gaps.forEach(g=>{let[a,b]=g;if(!S.c[d])a=Math.max(a,540);while(b-a>=40){if(left>0){const len=Math.min(b-a,left,120);out.push({s:a,e:a+len,l:'Estudio',t:'estu'});left-=len;a+=len}else break}
+  if(b-a>=30)out.push({s:a,e:b,l:'Tiempo libre',t:'libre'})});
+ out.sort((a,b)=>a.s-b.s);
+ return{out,left,sleepH:((1440-sl+wake)/60).toFixed(1),study:(S.c[d]?goal:Math.min(goal,60))-left}}
+function draw(){
+ const r=last[cur]=build(cur);
+ $('tabs').innerHTML=D.map(d=>`<button class="${d==cur?'on':''}" data-d="${d}">${d}</button>`).join('');
+ $('chips').innerHTML=`<span class="chip">Estudio: ${hm(r.study)}</span><span class="chip">Sueño: ${r.sleepH} h</span><span class="chip">Descanso protegido: 45 min</span>`;
+ $('plan').innerHTML=r.out.map(b=>`<div class="blk ${b.t}"><time>${f(b.s)} – ${f(b.e)}</time><span>${b.l}</span><i>${hm(b.e-b.s)}</i></div>`).join('')+`<div class="blk dorm"><time>${f(m($('sleep').value))} – ${f(m($('wake').value))}</time><span>Dormir</span><i>${r.sleepH} h</i></div>`;
+ if(r.left>0)show(`Faltan ${hm(r.left)} de estudio: no entran hoy sin quitar tu descanso. Te sugiero pasarlos al fin de semana.`)}
+function show(t){const e=$('msg');e.textContent=t;e.style.display='block'}
+$('tabs').onclick=e=>{if(e.target.dataset.d){cur=e.target.dataset.d;$('msg').style.display='none';draw()}};
+$('build').onclick=()=>{read();$('msg').style.display='none';draw();$('plan').scrollIntoView({behavior:'smooth'})};
+$('shift').onclick=()=>{read();if(!S.w[cur]){show('Ese día no tienes turno de trabajo para cambiar.');return}
+ const ant=build(cur).out.filter(b=>b.t=='estu').map(b=>f(b.s)+'–'+f(b.e)).join(', ');S.w[cur]=S.w[cur].map(t=>f(m(t)+120));table();draw();
+ const ahora=last[cur].out.filter(b=>b.t=='estu').map(b=>f(b.s)+'–'+f(b.e)).join(', ');
+ show(`Plan actualizado: tu turno del ${cur.toLowerCase()} ahora es de ${S.w[cur][0]} a ${S.w[cur][1]}. `+(ant==ahora?`Tu estudio (${ahora}) no se cruza con el nuevo horario y `:`Moví tu estudio a ${ahora} y `)+'mantuve tu descanso y tu hora de dormir.')};
+table();draw();
+</script>
+</body>
+</html>
